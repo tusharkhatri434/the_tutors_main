@@ -1,0 +1,11 @@
+# The Original TUTORS
+
+> Meerut's disciplined defence coaching institute preparing aspirants for NDA, CDS, AFCAT, SSB and allied officer-entry exams.
+
+## Pages
+
+- [Home](/): Overview of programs, results and approach.
+- [About](/about): Philosophy, mission, methodology and what makes us different.
+- [Courses](/courses): NDA, CDS, AFCAT, Airforce X/Y, CLAT, CUET, Sainik School, RMS and RIMC coaching details.
+- [Daily Updates](/blog): Exam updates, preparation strategies and current affairs for defence aspirants.
+- [Contact](/contact): Visit, call or book a free demo at our Meerut centre.
