@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { MapPin, Mail, Phone, Clock, Send, MessageCircle, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -6,14 +8,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import Layout from "@/components/layout/Layout";
-import SEO from "@/components/SEO";
 import useScrollAnimation from "@/hooks/useScrollAnimation";
+import { getImageSrc } from "@/lib/utils";
+
 import heroBanner from "@/assets/contact-hero.jpg";
 
 const examOptions = ["NDA", "CDS", "AFCAT", "Airforce X & Y", "CAPF", "CUET", "Sainik School", "RMS", "RIMC", "SSB Interview", "Other"];
 
-const Contact = () => {
+export default function ContactClient() {
   useScrollAnimation();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -38,22 +40,11 @@ const Contact = () => {
   };
 
   return (
-    <Layout>
-      <SEO
-        title="Contact The Original TUTORS | NDA & Defence Coaching, Meerut"
-        description="Book a free counselling session at The Original TUTORS, Meerut. Call +91 98370 99547, WhatsApp us, or visit BACCHA Park, Shiv Chowk — Mon–Sat, 8 AM to 7 PM."
-        canonical="/contact"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "ContactPage",
-          name: "Contact The Original TUTORS",
-          url: "/contact",
-        }}
-      />
+    <>
       {/* Hero */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0">
-          <img src={heroBanner} alt="Contact The Original TUTORS defence coaching Meerut" className="w-full h-full object-cover" width={1920} height={1080} />
+          <img src={getImageSrc(heroBanner)} alt="Contact The Original TUTORS defence coaching Meerut" className="w-full h-full object-cover" width={1920} height={1080} />
           <div className="absolute inset-0 bg-gradient-to-r from-secondary/95 via-secondary/85 to-secondary/60" />
         </div>
         <div className="container mx-auto container-padding relative z-10">
@@ -182,8 +173,6 @@ const Contact = () => {
           </div>
         </div>
       </section>
-    </Layout>
+    </>
   );
-};
-
-export default Contact;
+}

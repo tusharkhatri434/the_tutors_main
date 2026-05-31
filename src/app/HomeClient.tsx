@@ -1,11 +1,13 @@
+"use client";
+
 import { useEffect, useRef, useCallback } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ArrowRight, CheckCircle, Target, Users, Award, BookOpen, GraduationCap, Shield, Plane, Star, Phone, MessageCircle, ChevronRight, ChevronLeft, Zap, BarChart3, Brain, Swords, Heart, ShieldCheck, Quote, Laptop, Clock, UserCheck, Video, Headphones, CalendarCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import Layout from "@/components/layout/Layout";
-import SEO from "@/components/SEO";
 import PremiumCard from "@/components/PremiumCard";
 import useScrollAnimation from "@/hooks/useScrollAnimation";
+import { getImageSrc } from "@/lib/utils";
+
 import heroBanner from "@/assets/home-hero.jpg";
 import trustCelebration from "@/assets/results-bg.jpg";
 import classroomCoaching from "@/assets/why-choose-us.jpg";
@@ -48,7 +50,6 @@ const courses = [
   { icon: Shield, name: "NDA", image: courseNda, hook: "Your gateway to Indian Armed Forces as an officer", highlights: ["Written + SSB Prep", "Maths & GAT", "Mock Tests"] },
   { icon: Target, name: "CDS", image: courseCds, hook: "Graduate-level entry to Army, Navy & Air Force", highlights: ["OTA/IMA/INA/AFA", "GK & English", "Strategy Based"] },
   { icon: Plane, name: "AFCAT", image: courseAfcat, hook: "Fly high with Indian Air Force officer training", highlights: ["Aptitude & Reasoning", "EKT Prep", "Mock Series"] },
-  
   { icon: GraduationCap, name: "CUET", image: courseCuet, hook: "Secure admission in India's top central universities", highlights: ["Domain Subjects", "General Test", "Language"] },
   { icon: Star, name: "Sainik / RMS / RIMC", image: courseSainik, hook: "Build young aspirants into future defence leaders", highlights: ["Foundation Prep", "Personality Dev", "Interview"] },
 ];
@@ -59,7 +60,7 @@ const testimonials = [
   { name: "Rahul Singh", role: "AFCAT Selected, 2024", text: "The structured training system and daily practice routine at The Original TUTORS gave me the edge I needed to succeed." },
 ];
 
-const Index = () => {
+export default function HomeClient() {
   useScrollAnimation();
   const carouselRef = useRef<HTMLDivElement>(null);
 
@@ -87,32 +88,11 @@ const Index = () => {
   }, []);
 
   return (
-    <Layout>
-      <SEO
-        title="NDA, CDS & AFCAT Coaching in Meerut | The Original TUTORS"
-        description="Meerut's #1 defence coaching institute. Crack NDA, CDS, AFCAT & SSB with structured training, personal mentorship and a 98% success rate — 500+ selections."
-        canonical="/"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "EducationalOrganization",
-          name: "The Original TUTORS",
-          description: "Premier defence coaching institute in Meerut for NDA, CDS, AFCAT, SSB, Sainik School, RMS and RIMC preparation.",
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "BACCHA Park, Shiv Chowk, Krishna Complex, First Floor",
-            addressLocality: "Meerut",
-            addressRegion: "Uttar Pradesh",
-            addressCountry: "IN",
-          },
-          telephone: "+919837099547",
-          email: "theoriginaltutors@gmail.com",
-          areaServed: "Meerut",
-        }}
-      />
+    <>
       {/* ===== HERO SECTION ===== */}
       <section className="relative min-h-[80vh] flex items-center overflow-hidden">
         <div className="absolute inset-0">
-          <img src={heroBanner} alt="Indian defence cadets marching at sunrise - NDA coaching in Meerut" className="w-full h-full object-cover" width={1920} height={1080} />
+          <img src={getImageSrc(heroBanner)} alt="Indian defence cadets marching at sunrise - NDA coaching in Meerut" className="w-full h-full object-cover" width={1920} height={1080} />
           <div className="absolute inset-0 bg-gradient-to-r from-secondary/95 via-secondary/80 to-secondary/40" />
         </div>
 
@@ -137,7 +117,7 @@ const Index = () => {
 
             <div className="flex flex-col sm:flex-row gap-4 fade-in-up stagger-3">
               <Button asChild size="lg" className="btn-shine text-base bg-primary hover:bg-military-green-light text-primary-foreground font-bold px-8 h-14 text-lg">
-                <Link to="/contact">
+                <Link href="/contact">
                   Book Free Demo
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
@@ -177,7 +157,7 @@ const Index = () => {
       {/* ===== RESULTS / ACHIEVEMENTS ===== */}
       <section className="relative section-padding overflow-hidden">
         <div className="absolute inset-0">
-          <img src={trustCelebration} alt="NDA, CDS and AFCAT selected students of The Original TUTORS Meerut celebrating defence selection results" className="w-full h-full object-cover" loading="lazy" width={1920} height={1080} />
+          <img src={getImageSrc(trustCelebration)} alt="NDA, CDS and AFCAT selected students of The Original TUTORS Meerut celebrating defence selection results" className="w-full h-full object-cover" loading="lazy" width={1920} height={1080} />
           <div className="absolute inset-0 bg-gradient-to-b from-secondary/85 via-secondary/75 to-secondary/90" />
         </div>
         <div className="container mx-auto container-padding relative z-10">
@@ -246,7 +226,7 @@ const Index = () => {
                   <div key={index} className="group w-[350px] min-w-[350px] snap-start bg-background border-2 border-border rounded-xl overflow-hidden card-hover hover:border-primary transition-all duration-300 flex-shrink-0">
                     <div className="relative w-[350px] h-[400px] overflow-hidden">
                       <img
-                        src={course.image}
+                        src={getImageSrc(course.image)}
                         alt={`${course.name} coaching at The Original TUTORS Meerut`}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                         loading="lazy"
@@ -272,7 +252,7 @@ const Index = () => {
                         ))}
                       </ul>
                       <Button asChild variant="outline" size="sm" className="w-full border-border text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300">
-                        <Link to="/courses">View Details <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                        <Link href="/courses">View Details <ArrowRight className="ml-2 h-4 w-4" /></Link>
                       </Button>
                     </div>
                   </div>
@@ -283,7 +263,7 @@ const Index = () => {
 
           <div className="text-center mt-10 animate-on-scroll">
              <Button asChild size="lg" className="btn-shine bg-primary hover:bg-military-green-light text-primary-foreground font-bold">
-              <Link to="/courses">
+              <Link href="/courses">
                 Explore All Courses
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
@@ -316,7 +296,7 @@ const Index = () => {
               </div>
             </div>
             <div className="relative rounded-2xl overflow-hidden card-3d animate-on-scroll aspect-[7/10] max-w-[700px] w-full mx-auto h-full">
-              <img src={classroomCoaching} alt="NDA defence coaching classroom session at The Original TUTORS Meerut with focused cadets and instructor" className="w-full h-full object-cover" loading="lazy" width={700} height={1000} />
+              <img src={getImageSrc(classroomCoaching)} alt="NDA defence coaching classroom session at The Original TUTORS Meerut with focused cadets and instructor" className="w-full h-full object-cover" loading="lazy" width={700} height={1000} />
               <div className="absolute inset-0 bg-gradient-to-t from-secondary/60 to-transparent" />
               <div className="absolute bottom-6 left-6 glass-dark rounded-xl p-4 float-badge">
                 <div className="font-display text-2xl font-bold text-primary-foreground">25+</div>
@@ -438,7 +418,7 @@ const Index = () => {
       {/* ===== RESULTS SUCCESS ===== */}
       <section className="relative section-padding overflow-hidden">
         <div className="absolute inset-0">
-          <img src={resultsOfficer} alt="Indian Army officer proudly serving the nation" className="w-full h-full object-cover" loading="lazy" width={1920} height={1080} />
+          <img src={getImageSrc(resultsOfficer)} alt="Indian Army officer proudly serving the nation" className="w-full h-full object-cover" loading="lazy" width={1920} height={1080} />
           <div className="absolute inset-0 bg-primary/90" />
         </div>
         <div className="container mx-auto container-padding relative z-10">
@@ -475,7 +455,7 @@ const Index = () => {
         <div className="container mx-auto container-padding">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="relative rounded-2xl overflow-hidden card-3d order-2 lg:order-1 animate-on-scroll aspect-[3/4]">
-              <img src={parentTrust} alt="Parents counselling with defence coaching mentor and student at The Original TUTORS Meerut" className="w-full h-full object-cover" loading="lazy" width={1280} height={960} />
+              <img src={getImageSrc(parentTrust)} alt="Parents counselling with defence coaching mentor and student at The Original TUTORS Meerut" className="w-full h-full object-cover" loading="lazy" width={1280} height={960} />
             </div>
             <div className="order-1 lg:order-2 animate-on-scroll">
               <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
@@ -511,7 +491,7 @@ const Index = () => {
       {/* ===== FINAL CTA ===== */}
       <section className="relative section-padding overflow-hidden">
         <div className="absolute inset-0">
-          <img src={camoBg} alt="Military camouflage pattern background" className="w-full h-full object-cover" loading="lazy" width={1920} height={1080} />
+          <img src={getImageSrc(camoBg)} alt="Military camouflage pattern background" className="w-full h-full object-cover" loading="lazy" width={1920} height={1080} />
           <div className="absolute inset-0 bg-secondary/90" />
         </div>
         <div className="container mx-auto container-padding text-center relative z-10 animate-on-scroll">
@@ -528,7 +508,7 @@ const Index = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild size="lg" className="btn-shine bg-primary hover:bg-military-green-light text-primary-foreground font-bold text-lg h-14 px-8">
-              <Link to="/contact">
+              <Link href="/contact">
                 Book Free Demo
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
@@ -549,8 +529,6 @@ const Index = () => {
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-military-green-dark via-primary to-military-green-light" />
       </section>
-    </Layout>
+    </>
   );
-};
-
-export default Index;
+}

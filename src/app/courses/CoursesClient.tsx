@@ -1,14 +1,16 @@
-import { Link } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Shield, Plane, Target, BookOpen, GraduationCap, Star, Award, Clock, CalendarDays, CheckCircle, MessageCircle, Scale, Home, Utensils, BookOpenCheck, Dumbbell, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import Layout from "@/components/layout/Layout";
-import SEO from "@/components/SEO";
 import PremiumCard from "@/components/PremiumCard";
 import useScrollAnimation from "@/hooks/useScrollAnimation";
 import SyllabusModal from "@/components/courses/SyllabusModal";
 import EligibilityCalculator from "@/components/courses/EligibilityCalculator";
 import { syllabusData } from "@/data/syllabus";
+import { getImageSrc } from "@/lib/utils";
+
 import courseNda from "@/assets/course-nda.png";
 import courseCds from "@/assets/course-cds.png";
 import courseAfcat from "@/assets/course-afcat.png";
@@ -18,7 +20,6 @@ import courseSainik from "@/assets/course-sainik.png";
 import courseRms from "@/assets/course-rms.png";
 import courseRimc from "@/assets/course-rimc.png";
 import courseClat from "@/assets/course-clat.png";
-import heroBanner from "@/assets/hero-banner.jpg";
 import camoBg from "@/assets/camo-bg.jpg";
 
 const ndaSyllabus = [
@@ -82,7 +83,7 @@ interface CourseData {
   icon: any;
   name: string;
   fullName: string;
-  image: string;
+  image: any;
   description: string;
   eligibility: string;
   age: string;
@@ -177,31 +178,16 @@ const courses: CourseData[] = [
   },
 ];
 
-const Courses = () => {
+export default function CoursesClient() {
   useScrollAnimation();
   const [openSyllabus, setOpenSyllabus] = useState<string | null>(null);
 
   return (
-    <Layout>
-      <SEO
-        title="Defence Courses — NDA, CDS, AFCAT, CUET, Sainik | Meerut"
-        description="Explore NDA, CDS, AFCAT, Airforce X & Y, CLAT, CUET, Sainik School, RMS and RIMC coaching at The Original TUTORS, Meerut. Syllabus, eligibility & batch details."
-        canonical="/courses"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "ItemList",
-          name: "Defence and Competitive Exam Courses",
-          itemListElement: courses.map((c, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            name: `${c.name} — ${c.fullName}`,
-          })),
-        }}
-      />
+    <>
       {/* Hero */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0">
-          <img src={camoBg} alt="Military camouflage pattern - defence courses Meerut" className="w-full h-full object-cover" width={1920} height={1080} />
+          <img src={getImageSrc(camoBg)} alt="Military camouflage pattern - defence courses Meerut" className="w-full h-full object-cover" width={1920} height={1080} />
           <div className="absolute inset-0 bg-gradient-to-r from-secondary/95 via-secondary/80 to-secondary/50" />
         </div>
         <div className="container mx-auto container-padding relative z-10">
@@ -227,7 +213,7 @@ const Courses = () => {
               return (
                 <div key={index} className="group bg-background border-2 border-border rounded-xl overflow-hidden card-hover hover:border-brand-yellow transition-all duration-300 animate-on-scroll" style={{ transitionDelay: `${(index % 3) * 0.1}s` }}>
                   <div className="relative aspect-[3/4] overflow-hidden">
-                    <img src={course.image} alt={`${course.fullName} coaching at The Original TUTORS`} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
+                    <img src={getImageSrc(course.image)} alt={`${course.fullName} coaching at The Original TUTORS`} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
                     <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 via-secondary/20 to-transparent" />
                     <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
                       <div>
@@ -258,7 +244,6 @@ const Courses = () => {
                       <p className="text-xs font-semibold text-accent-foreground mb-1 font-display">Eligibility</p>
                       <p className="text-xs text-muted-foreground font-sans">{course.eligibility}</p>
                     </div>
-
 
                     <EligibilityCalculator minAge={course.eligibilityCheck.minAge} maxAge={course.eligibilityCheck.maxAge} />
 
@@ -329,7 +314,7 @@ const Courses = () => {
       {/* CTA */}
       <section className="relative section-padding overflow-hidden">
         <div className="absolute inset-0">
-          <img src={camoBg} alt="Military camouflage pattern background" className="w-full h-full object-cover" loading="lazy" />
+          <img src={getImageSrc(camoBg)} alt="Military camouflage pattern background" className="w-full h-full object-cover" loading="lazy" />
           <div className="absolute inset-0 bg-secondary/90" />
         </div>
         <div className="container mx-auto container-padding text-center relative z-10 animate-on-scroll">
@@ -341,7 +326,7 @@ const Courses = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild size="lg" className="btn-shine btn-glow bg-brand-yellow hover:bg-brand-yellow-light text-secondary font-bold">
-              <Link to="/contact">
+              <Link href="/contact">
                 Book Free Counselling
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
@@ -355,8 +340,6 @@ const Courses = () => {
           </div>
         </div>
       </section>
-    </Layout>
+    </>
   );
-};
-
-export default Courses;
+}

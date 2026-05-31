@@ -1,7 +1,11 @@
+"use client";
+
 import { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, Phone, MessageCircle } from "lucide-react";
 import logo from "@/assets/logo.png";
+import { getImageSrc } from "@/lib/utils";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -14,9 +18,9 @@ const navLinks = [
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
+  const pathname = usePathname();
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => pathname === path;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -33,8 +37,8 @@ const Navbar = () => {
       <nav className="container mx-auto container-padding">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3">
-            <img src={logo} alt="The Original TUTORS" className="h-12 w-auto" />
+          <Link href="/" className="flex items-center gap-3">
+            <img src={getImageSrc(logo)} alt="The Original TUTORS" className="h-12 w-auto" />
             <div className="hidden sm:block">
               <span className="font-display text-sm font-bold text-secondary-foreground leading-tight block tracking-wider">
                 THE ORIGINAL
@@ -50,7 +54,7 @@ const Navbar = () => {
             {navLinks.map((link) => (
               <Link
                 key={link.path}
-                to={link.path}
+                href={link.path}
                 className={`nav-link-underline font-medium text-sm tracking-wide transition-colors font-sans ${
                    isActive(link.path)
                      ? "text-military-green-light"
@@ -119,7 +123,7 @@ const Navbar = () => {
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
-                  to={link.path}
+                  href={link.path}
                   onClick={() => setIsOpen(false)}
                   className={`py-2 font-medium text-base transition-colors font-sans ${
                    isActive(link.path)

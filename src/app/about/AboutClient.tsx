@@ -1,14 +1,15 @@
-import { Link } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
 import { ArrowRight, CheckCircle, Users, Target, BookOpen, Lightbulb, Heart, Globe, Eye, Brain, Swords, Shield, ClipboardList, Dumbbell } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import Layout from "@/components/layout/Layout";
-import SEO from "@/components/SEO";
 import PremiumCard from "@/components/PremiumCard";
 import useScrollAnimation from "@/hooks/useScrollAnimation";
+import { getImageSrc } from "@/lib/utils";
+
 import classroomCoaching from "@/assets/classroom-coaching.jpg";
 import aboutHero from "@/assets/about-hero.jpg";
 import aboutDiscipline from "@/assets/discipline-real.jpg";
-import resultsOfficer from "@/assets/results-officer.jpg";
 import camoBg from "@/assets/camo-bg.jpg";
 import camoBg2 from "@/assets/camo-bg-2.jpg";
 
@@ -36,26 +37,15 @@ const differentiators = [
   "Results-driven approach with proven track record",
 ];
 
-const About = () => {
+export default function AboutClient() {
   useScrollAnimation();
 
   return (
-    <Layout>
-      <SEO
-        title="About The Original TUTORS | Defence Coaching Meerut"
-        description="Meet The Original TUTORS — Meerut's disciplined defence training ground shaping aspirants into officers through concept clarity, SSB prep & mentorship."
-        canonical="/about"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "AboutPage",
-          name: "About The Original TUTORS",
-          url: "/about",
-        }}
-      />
+    <>
       {/* Hero */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0">
-          <img src={aboutHero} alt="Decorated Indian defence officer wearing service medals" className="w-full h-full object-cover" width={1920} height={1080} />
+          <img src={getImageSrc(aboutHero)} alt="Decorated Indian defence officer wearing service medals" className="w-full h-full object-cover" width={1920} height={1080} />
           <div className="absolute inset-0 bg-gradient-to-r from-secondary/95 via-secondary/85 to-secondary/60" />
         </div>
         <div className="container mx-auto container-padding relative z-10">
@@ -118,7 +108,7 @@ const About = () => {
       {/* Mission & Vision */}
       <section className="relative section-padding overflow-hidden">
         <div className="absolute inset-0">
-          <img src={camoBg2} alt="Military camouflage pattern background" className="w-full h-full object-cover" loading="lazy" width={1920} height={1080} />
+          <img src={getImageSrc(camoBg2)} alt="Military camouflage pattern background" className="w-full h-full object-cover" loading="lazy" width={1920} height={1080} />
           <div className="absolute inset-0 bg-primary/90" />
         </div>
         <div className="container mx-auto container-padding relative z-10">
@@ -145,7 +135,7 @@ const About = () => {
         <div className="container mx-auto container-padding">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="relative rounded-2xl overflow-hidden card-3d animate-on-scroll group self-center aspect-[3/4] max-h-[640px] mx-auto w-full max-w-lg">
-              <img src={aboutDiscipline} alt="Defence aspirants performing morning physical training drills under instructor supervision at The Original TUTORS Meerut" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" width={1280} height={960} />
+              <img src={getImageSrc(aboutDiscipline)} alt="Defence aspirants performing morning physical training drills under instructor supervision at The Original TUTORS Meerut" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" width={1280} height={960} />
               <div className="absolute inset-0 bg-gradient-to-t from-secondary/50 to-transparent" />
             </div>
             <div className="animate-on-scroll">
@@ -197,7 +187,7 @@ const About = () => {
       {/* CTA */}
       <section className="relative section-padding overflow-hidden">
         <div className="absolute inset-0">
-          <img src={camoBg} alt="Military camouflage pattern background" className="w-full h-full object-cover" loading="lazy" width={1920} height={1080} />
+          <img src={getImageSrc(camoBg)} alt="Military camouflage pattern background" className="w-full h-full object-cover" loading="lazy" width={1920} height={1080} />
           <div className="absolute inset-0 bg-secondary/90" />
         </div>
         <div className="container mx-auto container-padding text-center relative z-10 animate-on-scroll">
@@ -208,15 +198,13 @@ const About = () => {
             Begin your journey towards a career in the Indian Armed Forces with our expert guidance.
           </p>
           <Button asChild size="lg" className="btn-shine btn-glow bg-brand-yellow hover:bg-brand-yellow-light text-secondary font-bold">
-            <Link to="/contact">
+            <Link href="/contact">
               Get Started Today
               <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
           </Button>
         </div>
       </section>
-    </Layout>
+    </>
   );
-};
-
-export default About;
+}

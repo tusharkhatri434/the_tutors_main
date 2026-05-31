@@ -1,7 +1,8 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { MapPin, Mail, Phone, Clock, Facebook, Instagram, Youtube, ChevronRight, ArrowRight, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo.png";
+import { getImageSrc } from "@/lib/utils";
 
 const quickLinks = [
   { name: "About Us", path: "/about" },
@@ -32,7 +33,7 @@ const Footer = () => {
             </div>
             <div className="flex gap-3">
               <Button asChild size="lg" className="btn-shine bg-primary hover:bg-military-green-light text-primary-foreground font-bold">
-                <Link to="/contact">
+                <Link href="/contact">
                   Book Free Demo
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
@@ -53,8 +54,8 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link to="/" className="flex items-center gap-3 mb-6">
-              <img src={logo} alt="The Original TUTORS" className="h-16 w-auto brightness-110" />
+            <Link href="/" className="flex items-center gap-3 mb-6">
+              <img src={getImageSrc(logo)} alt="The Original TUTORS" className="h-16 w-auto brightness-110" />
             </Link>
             <p className="text-secondary-foreground/70 text-sm leading-relaxed mb-6 font-sans">
               India's most disciplined defence coaching institute. Shaping future officers 
@@ -80,7 +81,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.path}>
-                  <Link to={link.path} className="flex items-center gap-2 text-secondary-foreground/70 hover:text-secondary-foreground transition-colors text-sm font-sans">
+                  <Link href={link.path} className="flex items-center gap-2 text-secondary-foreground/70 hover:text-secondary-foreground transition-colors text-sm font-sans">
                      <ChevronRight className="h-4 w-4 text-military-green-light" />
                     {link.name}
                   </Link>
@@ -95,7 +96,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {courses.map((course) => (
                 <li key={course.name}>
-                  <Link to={course.path} className="flex items-center gap-2 text-secondary-foreground/70 hover:text-secondary-foreground transition-colors text-sm font-sans">
+                  <Link href={course.path} className="flex items-center gap-2 text-secondary-foreground/70 hover:text-secondary-foreground transition-colors text-sm font-sans">
                     <ChevronRight className="h-4 w-4 text-military-green-light" />
                     {course.name}
                   </Link>
