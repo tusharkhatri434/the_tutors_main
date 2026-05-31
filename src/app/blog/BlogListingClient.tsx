@@ -11,19 +11,31 @@ import type { BlogPost } from "@/lib/blogService";
 import { blogImagesMap } from "@/lib/blogImages";
 import { getImageSrc } from "@/lib/utils";
 
-const categories = ["All", "NDA", "CDS", "AFCAT", "Motivation", "Updates"];
+// Categories are now computed dynamically from the blogs list (up to a maximum of 7 categories total).
 
 interface BlogListingClientProps {
   blogs: BlogPost[];
 }
 
 export default function BlogListingClient({ blogs }: BlogListingClientProps) {
-  useScrollAnimation();
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  useScrollAnimation([selectedCategory, searchQuery]);
+
+  // Dynamically extract categories from the blogs list, capitalize, and take up to 6 unique categories (max 7 including "All")
+  const dynamicCategories = Array.from(
+    new Set(
+      blogs
+        .map((post) => (post.category || "").trim().toUpperCase())
+        .filter(Boolean)
+    )
+  ).slice(0, 6);
+  const categoriesList = ["All", ...dynamicCategories];
 
   const filteredPosts = blogs.filter((post) => {
-    const matchesCategory = selectedCategory === "All" || post.category === selectedCategory;
+    const matchesCategory =
+      selectedCategory.toLowerCase() === "all" ||
+      (post.category || "").trim().toLowerCase() === selectedCategory.toLowerCase();
     const matchesSearch =
       post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       post.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
@@ -71,7 +83,7 @@ export default function BlogListingClient({ blogs }: BlogListingClientProps) {
         <div className="container mx-auto container-padding">
           <div className="flex flex-col md:flex-row gap-4 mb-10 justify-between items-start md:items-center">
             <div className="flex flex-wrap gap-2">
-              {categories.map((category) => (
+              {categoriesList.map((category) => (
                 <button
                   key={category}
                   onClick={() => setSelectedCategory(category)}

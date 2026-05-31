@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const useScrollAnimation = () => {
+const useScrollAnimation = (dependencies: any[] = []) => {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -17,7 +17,7 @@ const useScrollAnimation = () => {
     elements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
-  }, []);
+  }, dependencies);
 };
 
 export default useScrollAnimation;

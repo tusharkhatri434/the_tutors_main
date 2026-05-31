@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Calendar, ArrowLeft, Clock } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { blogService } from "@/lib/blogService";
 import { blogImagesMap } from "@/lib/blogImages";
+import { getImageSrc } from "@/lib/utils";
 
 interface BlogPostPageProps {
   params: {
@@ -66,6 +67,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
+  const allBlogs = await blogService.getAllBlogs();
+  let similarBlogs = allBlogs.filter((b) => b.category === post.category && b.slug !== post.slug);
+  if (similarBlogs.length === 0) {
+    similarBlogs = allBlogs.filter((b) => b.slug !== post.slug);
+  }
+  similarBlogs = similarBlogs.slice(0, 3);
+
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString("en-IN", {
       day: "numeric",
@@ -84,17 +92,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <img
             src={imageAsset?.src || post.imageKey}
             alt={post.title}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover scale-[1.05] blur-[2px] opacity-40"
             width={1920}
             height={1080}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-secondary/95 via-secondary/85 to-secondary/60" />
+          <div className="absolute inset-0 bg-gradient-to-b from-secondary/85 via-secondary/70 to-secondary/95" />
         </div>
         <div className="container mx-auto container-padding relative z-10">
           <div className="max-w-4xl">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-primary-foreground/70 hover:text-primary-foreground transition-colors mb-6 text-sm font-sans"
+              className="inline-flex items-center gap-2 text-primary-foreground/80 hover:text-primary-foreground transition-colors mb-6 text-sm font-sans"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to Daily Updates
@@ -121,37 +129,42 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       </section>
 
       {/* Main content body */}
-      <section className="section-padding py-16">
+      <section className="section-padding py-12 md:py-16 bg-background">
         <div className="container mx-auto container-padding">
-          <div className="grid lg:grid-cols-12 gap-12">
-            {/* Rich text post */}
-            <div className="lg:col-span-8 bg-background border border-border/60 rounded-2xl p-6 md:p-10 shadow-sm relative">
-              <div className="absolute top-0 bottom-0 left-0 w-1 bg-gradient-to-b from-primary to-military-green-dark opacity-40" />
-              
+          <div className="grid lg:grid-cols-12 gap-10 md:gap-12 max-w-6xl mx-auto">
+            {/* Left Column (Article Body) */}
+            <div className="lg:col-span-8">
+              {/* Featured Image - Medium style */}
+              <div className="mb-8 overflow-hidden rounded-2xl border border-border/50 shadow-sm aspect-video max-h-[420px] bg-secondary/10">
+                <img
+                  src={imageAsset?.src || post.imageKey}
+                  alt={post.title}
+                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.01]"
+                  loading="eager"
+                />
+              </div>
+
               {/* Blog body HTML rendering with standard premium typography */}
               <div
-                className="prose max-w-none prose-stone dark:prose-invert font-sans text-muted-foreground leading-relaxed space-y-6
-                  prose-headings:font-display prose-headings:text-foreground prose-headings:font-bold prose-headings:uppercase prose-headings:tracking-wide
-                  prose-h3:text-lg prose-h3:mt-8 prose-h3:mb-2 prose-h3:text-primary
-                  prose-p:text-sm prose-p:md:text-base prose-p:my-4
-                  prose-ul:list-disc prose-ul:pl-6 prose-ul:my-4 prose-ul:space-y-2
-                  prose-ol:list-decimal prose-ol:pl-6 prose-ol:my-4 prose-ol:space-y-2
-                  prose-blockquote:border-l-4 prose-blockquote:border-brand-yellow prose-blockquote:pl-4 prose-blockquote:italic prose-blockquote:bg-accent/40 prose-blockquote:py-2 prose-blockquote:rounded-r-lg prose-blockquote:my-6
+                className="prose max-w-none prose-stone dark:prose-invert font-sans text-foreground/90 leading-relaxed space-y-6 break-words
+                  prose-headings:font-display prose-headings:text-foreground prose-headings:font-bold prose-headings:uppercase prose-headings:tracking-wide prose-headings:mt-8 prose-headings:mb-4
+                  prose-h3:text-xl prose-h3:text-primary
+                  prose-p:text-base prose-p:md:text-lg prose-p:my-5 prose-p:text-foreground/90 prose-p:leading-relaxed
+                  prose-ul:list-disc prose-ul:pl-6 prose-ul:my-5 prose-ul:space-y-3 prose-ul:text-base prose-ul:md:text-lg
+                  prose-ol:list-decimal prose-ol:pl-6 prose-ol:my-5 prose-ol:space-y-3 prose-ol:text-base prose-ol:md:text-lg
+                  prose-blockquote:border-l-4 prose-blockquote:border-brand-yellow prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:bg-accent/30 prose-blockquote:py-3 prose-blockquote:rounded-r-lg prose-blockquote:my-8 prose-blockquote:text-lg prose-blockquote:text-foreground/80
                 "
                 dangerouslySetInnerHTML={{ __html: post.content }}
               />
               
               <div className="border-t border-border/80 mt-12 pt-8 flex items-center justify-between">
-                <Button
-                  asChild
-                  variant="outline"
-                  className="border-border text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300"
+                <Link 
+                  href="/blog" 
+                  className={buttonVariants({ variant: "outline", className: "border-border text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 font-sans" })}
                 >
-                  <Link href="/blog" className="flex items-center gap-2 font-sans">
-                    <ArrowLeft className="h-4 w-4" />
-                    All Updates
-                  </Link>
-                </Button>
+                  <ArrowLeft className="h-4 w-4 mr-2" />
+                  All Updates
+                </Link>
                 
                 <span className="text-xs text-muted-foreground font-sans">
                   The Original TUTORS — Meerut
@@ -159,62 +172,50 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </div>
             </div>
 
-            {/* Sidebar widgets */}
-            <div className="lg:col-span-4 space-y-6">
-              {/* Specialized Counselling Desk */}
-              <div className="bg-secondary rounded-2xl p-6 text-secondary-foreground border border-primary-foreground/10 shadow-md relative overflow-hidden">
-                <div className="absolute top-0 bottom-0 left-0 w-1 bg-gradient-to-b from-primary to-military-green-light opacity-80" />
-                <h3 className="font-display text-lg font-bold mb-3 text-primary-foreground">
-                  Free SSB & Written Exam Counselling
+            {/* Right Column / Mobile Bottom (Related Blogs) */}
+            <div className="lg:col-span-4 lg:border-l lg:border-border/60 lg:pl-8 space-y-6 mt-12 lg:mt-0">
+              <div className="sticky top-24 space-y-6">
+                <h3 className="font-display text-lg font-bold text-foreground border-b border-border pb-3 uppercase tracking-wide">
+                  Related Updates
                 </h3>
-                <p className="text-secondary-foreground/70 text-sm mb-6 font-sans leading-relaxed">
-                  Have questions about age eligibility, physical standards, or selection rounds? Talk directly to our expert faculty.
-                </p>
-                <div className="space-y-3">
-                  <Button
-                    asChild
-                    className="w-full btn-shine bg-brand-yellow hover:bg-brand-yellow-light text-secondary font-bold"
-                  >
-                    <Link href="/contact">
-                      Book Counselling Call
-                    </Link>
-                  </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="w-full border-secondary-foreground/20 text-secondary-foreground hover:bg-secondary-foreground/10"
-                  >
-                    <a href="tel:+919837099547">
-                      Call Counselor Now
-                    </a>
-                  </Button>
-                </div>
-              </div>
-
-              {/* Brand highlights */}
-              <div className="bg-background rounded-2xl p-6 border border-border/80 shadow-sm relative overflow-hidden">
-                <div className="absolute top-0 bottom-0 left-0 w-1 bg-gradient-to-b from-primary to-military-green-dark opacity-40" />
-                <h3 className="font-display text-base font-bold mb-4 text-foreground">
-                  Meerut's Top Academy
-                </h3>
-                <ul className="space-y-3 text-xs text-muted-foreground font-sans">
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                    <span>500+ officer selections in NDA, CDS, AFCAT</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                    <span>25+ years training excellence</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                    <span>Specialized SSB and GTO prep</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                    <span>Comfortable premium hostels available</span>
-                  </li>
-                </ul>
+                {similarBlogs.length > 0 ? (
+                  <div className="space-y-4">
+                    {similarBlogs.map((simBlog) => {
+                      const simImage = blogImagesMap[simBlog.imageKey];
+                      return (
+                        <Link
+                          key={simBlog.id}
+                          href={`/blog/${simBlog.slug}`}
+                          className="group flex gap-4 items-center p-3 rounded-xl border border-border/40 hover:border-primary/50 hover:bg-accent/10 transition-all duration-300"
+                        >
+                          <div className="w-20 h-20 rounded-lg overflow-hidden shrink-0 border border-border/50 bg-secondary/10">
+                            <img
+                              src={getImageSrc(simImage) || simBlog.imageKey}
+                              alt={simBlog.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            />
+                          </div>
+                          <div className="space-y-1 overflow-hidden">
+                            <span className="text-[10px] text-brand-yellow font-sans font-semibold uppercase tracking-wider">
+                              {simBlog.category}
+                            </span>
+                            <h4 className="font-display text-xs md:text-sm font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+                              {simBlog.title}
+                            </h4>
+                            <span className="text-[10px] text-muted-foreground font-sans block">
+                              {new Date(simBlog.date).toLocaleDateString("en-IN", {
+                                day: "numeric",
+                                month: "short",
+                              })}
+                            </span>
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="text-sm text-muted-foreground font-sans">No related articles found.</p>
+                )}
               </div>
             </div>
           </div>
